@@ -1,0 +1,362 @@
+/*
+ * NISFLIX Phase 1: Foundation Styles (FIXED VERSION)
+ * Netflix-accurate colors, typography, and basic theming
+ *
+ * FIXES:
+ * - Video player exclusions to prevent black screen
+ * - Mobile FOUC (Flash of Unstyled Content) optimization
+ * - Refined selectors for better compatibility
+ */
+
+/* ========================================
+   NETFLIX FONTS IMPORT
+   ======================================== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
+
+/* ========================================
+   FOUC PREVENTION (Mobile Fix)
+   ======================================== */
+html {
+    background-color: #141414 !important;
+    transition: none !important;
+}
+
+/* ========================================
+   NETFLIX COLOR VARIABLES
+   ======================================== */
+:root {
+    /* Netflix Official Colors */
+    --netflix-red: #e50914;
+    --netflix-white: #f2f2f2;
+    --netflix-black: #141414;
+    --netflix-light-black: #181818;
+    --netflix-pure-black: #030303;
+    --netflix-grey: #101011;
+
+    /* Text Colors */
+    --netflix-text-primary: #f2f2f2;
+    --netflix-text-secondary: #e5e5e5;
+    --netflix-text-muted: #b3b3b3;
+
+    /* UI Colors */
+    --netflix-hover: rgba(229, 9, 20, 0.1);
+    --netflix-focus: rgba(229, 9, 20, 0.3);
+}
+
+/* ========================================
+   VIDEO PLAYER EXCLUSIONS (CRITICAL FIX)
+   ======================================== */
+.videoPlayerContainer,
+.videoPlayerContainer *,
+.htmlvideoplayer,
+.htmlvideoplayer *,
+.mediaPlayer,
+.mediaPlayer *,
+.videoOsdBottom,
+.videoOsdBottom *,
+video,
+.skinHeader-videoPlayerPage,
+.view-videoosd,
+.videoOsd,
+.videoControls,
+.osdHeader,
+.nowPlayingBar,
+.playbackManager,
+.fullscreenVideoPlayer,
+.videoPlayerPage {
+    background-color: transparent !important;
+    background: none !important;
+    background-image: none !important;
+}
+
+/* ========================================
+   GLOBAL TYPOGRAPHY FOUNDATION
+   ======================================== */
+
+/* Primary body typography (exclude video player pages) */
+body:not(.videoPlayerPage),
+.emby-body:not(.videoPlayerPage),
+.layout-desktop:not(.videoPlayerPage),
+.layout-mobile:not(.videoPlayerPage) {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    background-color: var(--netflix-black) !important;
+    color: var(--netflix-text-primary) !important;
+    line-height: 1.4 !important;
+}
+
+/* Netflix branding typography (exclude video elements) */
+.pageTitle:not(.videoPlayerContainer *),
+.sectionTitle:not(.videoPlayerContainer *),
+.itemDetailPage h1:not(.videoPlayerContainer *),
+.detailPagePrimaryTitle:not(.videoPlayerContainer *),
+.cardText-first:not(.videoPlayerContainer *),
+h1:not(.videoPlayerContainer *),
+h2:not(.videoPlayerContainer *),
+h3:not(.videoPlayerContainer *) {
+    font-family: 'Bebas Neue', Impact, Arial Black, sans-serif !important;
+    font-weight: 400 !important;
+    letter-spacing: 0.1em !important;
+}
+
+/* Content typography refinement (exclude video) */
+.cardText:not(.videoPlayerContainer *),
+.overview:not(.videoPlayerContainer *),
+.itemDetailPage .overview:not(.videoPlayerContainer *),
+.detailPageSecondaryTitle:not(.videoPlayerContainer *) {
+    font-family: 'Inter', sans-serif !important;
+    font-weight: 400 !important;
+    line-height: 1.5 !important;
+}
+
+/* ========================================
+   NETFLIX BACKGROUND SYSTEM (Safe Selectors)
+   ======================================== */
+
+/* Primary backgrounds (exclude video player) */
+.skinHeader:not(.skinHeader-videoPlayerPage),
+.mainDrawer-scrollContainer:not(.videoPlayerContainer),
+.view:not(.view-videoosd):not(.videoPlayerPage),
+.content-primary:not(.videoPlayerContainer *),
+.page:not(.videoPlayerPage),
+.emby-scroller:not(.videoPlayerContainer *),
+.scrollX:not(.videoPlayerContainer *) {
+    background-color: var(--netflix-black) !important;
+}
+
+/* Secondary backgrounds (exclude video) */
+.cardBox:not(.videoPlayerContainer *),
+.itemsContainer:not(.videoPlayerContainer *),
+.cardContent:not(.videoPlayerContainer *),
+.listItem:not(.videoPlayerContainer *),
+.detailPageContent:not(.videoPlayerContainer),
+.detailPageWrapperContainer:not(.videoPlayerContainer) {
+    background-color: var(--netflix-light-black) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Modal and overlay backgrounds (exclude video) */
+.dialogContainer:not(.videoPlayerContainer *),
+.dialogBackdrop:not(.videoPlayerContainer *),
+.selectmenu-backdrop:not(.videoPlayerContainer *) {
+    background-color: rgba(3, 3, 3, 0.8) !important;
+    backdrop-filter: blur(10px) !important;
+}
+
+/* ========================================
+   NETFLIX RED ACCENT SYSTEM
+   ======================================== */
+
+/* Primary red elements (exclude video controls) */
+.skinHeader-appdrawer:not(.videoPlayerContainer *),
+.navMenuOption-selected:not(.videoPlayerContainer *),
+.button-accent:not(.videoPlayerContainer *):not(.videoOsdBottom *),
+.raisedButton-accent:not(.videoPlayerContainer *):not(.videoOsdBottom *),
+.accentButton:not(.videoPlayerContainer *),
+.itemProgressBar-inner:not(.videoPlayerContainer *),
+.mdl-slider-background-lower:not(.videoPlayerContainer *),
+.progressring-spiner:not(.videoPlayerContainer *) {
+    background-color: var(--netflix-red) !important;
+    border-color: var(--netflix-red) !important;
+}
+
+/* Red text elements (exclude video) */
+.navMenuOption-selected:not(.videoPlayerContainer *),
+.accentText:not(.videoPlayerContainer *),
+.lnkUser:not(.videoPlayerContainer *),
+.button-accent:not(.videoPlayerContainer *):not(.videoOsdBottom *),
+.raisedButton-accent:not(.videoPlayerContainer *):not(.videoOsdBottom *) {
+    color: var(--netflix-text-primary) !important;
+}
+
+/* Interactive red elements (exclude video) */
+.button-accent:not(.videoPlayerContainer *):not(.videoOsdBottom *):hover,
+.raisedButton-accent:not(.videoPlayerContainer *):not(.videoOsdBottom *):hover,
+.accentButton:not(.videoPlayerContainer *):hover {
+    background-color: #f40612 !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 4px 12px rgba(229, 9, 20, 0.3) !important;
+    transition: all 0.2s ease-out !important;
+}
+
+/* ========================================
+   FORM ELEMENTS NETFLIX STYLING (Safe)
+   ======================================== */
+
+/* Input fields (exclude video) */
+.emby-input:not(.videoPlayerContainer *),
+.emby-textarea:not(.videoPlayerContainer *),
+.emby-select:not(.videoPlayerContainer *) {
+    background-color: var(--netflix-light-black) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    color: var(--netflix-text-primary) !important;
+    font-family: 'Inter', sans-serif !important;
+    border-radius: 4px !important;
+}
+
+.emby-input:not(.videoPlayerContainer *):focus,
+.emby-textarea:not(.videoPlayerContainer *):focus,
+.emby-select:not(.videoPlayerContainer *):focus {
+    border-color: var(--netflix-red) !important;
+    box-shadow: 0 0 0 2px var(--netflix-focus) !important;
+    outline: none !important;
+}
+
+/* Buttons (exclude video) */
+.emby-button:not(.videoPlayerContainer *):not(.videoOsdBottom *),
+.button-flat:not(.videoPlayerContainer *):not(.videoOsdBottom *),
+.raised-button:not(.videoPlayerContainer *):not(.videoOsdBottom *) {
+    font-family: 'Inter', sans-serif !important;
+    font-weight: 500 !important;
+    border-radius: 4px !important;
+    transition: all 0.2s ease-out !important;
+}
+
+/* ========================================
+   CARD SYSTEM ENHANCEMENT (Safe)
+   ======================================== */
+
+/* Card base styling (exclude video) */
+.card:not(.videoPlayerContainer *),
+.cardBox:not(.videoPlayerContainer *),
+.portraitCard:not(.videoPlayerContainer *) {
+    background-color: transparent !important;
+    border: none !important;
+    transition: transform 0.2s ease-out !important;
+}
+
+/* Card hover effects (exclude video) */
+.card:not(.videoPlayerContainer *):hover,
+.cardBox:not(.videoPlayerContainer *):hover,
+.portraitCard:not(.videoPlayerContainer *):hover {
+    transform: scale(1.05) !important;
+    z-index: 10 !important;
+}
+
+.cardContent:not(.videoPlayerContainer *):hover {
+    background-color: var(--netflix-light-black) !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* Card text styling (exclude video) */
+.cardText:not(.videoPlayerContainer *) {
+    color: var(--netflix-text-secondary) !important;
+}
+
+.cardText-first:not(.videoPlayerContainer *) {
+    color: var(--netflix-text-primary) !important;
+    font-weight: 600 !important;
+}
+
+/* ========================================
+   SCROLLBAR NETFLIX STYLING (Safe)
+   ======================================== */
+
+/* Webkit scrollbars (exclude video) */
+:not(.videoPlayerContainer)::-webkit-scrollbar {
+    width: 8px !important;
+    height: 8px !important;
+}
+
+:not(.videoPlayerContainer)::-webkit-scrollbar-track {
+    background: var(--netflix-pure-black) !important;
+}
+
+:not(.videoPlayerContainer)::-webkit-scrollbar-thumb {
+    background: var(--netflix-grey) !important;
+    border-radius: 4px !important;
+}
+
+:not(.videoPlayerContainer)::-webkit-scrollbar-thumb:hover {
+    background: var(--netflix-red) !important;
+}
+
+/* ========================================
+   RESPONSIVE TYPOGRAPHY (Safe)
+   ======================================== */
+
+/* Mobile adjustments (exclude video) */
+@media (max-width: 768px) {
+    .pageTitle:not(.videoPlayerContainer *),
+    .sectionTitle:not(.videoPlayerContainer *),
+    h1:not(.videoPlayerContainer *),
+    h2:not(.videoPlayerContainer *),
+    h3:not(.videoPlayerContainer *) {
+        font-size: 1.5rem !important;
+        line-height: 1.3 !important;
+    }
+
+    .cardText:not(.videoPlayerContainer *),
+    .overview:not(.videoPlayerContainer *) {
+        font-size: 0.9rem !important;
+    }
+}
+
+/* Large screen adjustments (exclude video) */
+@media (min-width: 1200px) {
+    .pageTitle:not(.videoPlayerContainer *),
+    .sectionTitle:not(.videoPlayerContainer *) {
+        font-size: 2.5rem !important;
+    }
+
+    .detailPagePrimaryTitle:not(.videoPlayerContainer *) {
+        font-size: 3rem !important;
+    }
+}
+
+/* ========================================
+   MOBILE FLASH PREVENTION
+   ======================================== */
+
+/* Immediate dark background on load */
+.skinHeader,
+.mainDrawer,
+.view,
+body {
+    background-color: #141414 !important;
+    transition: background-color 0.1s ease !important;
+}
+
+/* Reduce flash effects */
+* {
+    -webkit-tap-highlight-color: transparent !important;
+}
+
+/* ========================================
+   DEBUG INDICATOR (Remove in production)
+   ======================================== */
+
+body:not(.videoPlayerPage)::before {
+    content: "NISFLIX Phase 1 Fixed";
+    position: fixed;
+    top: 0;
+    right: 0;
+    background: var(--netflix-red);
+    color: white;
+    padding: 2px 8px;
+    font-size: 10px;
+    z-index: 9999;
+    font-family: 'Inter', sans-serif;
+    opacity: 0.7;
+}
+
+/*
+ * Phase 1 Fixed ✅
+ *
+ * FIXES APPLIED:
+ * ✅ Video player exclusions - No more black screen
+ * ✅ Mobile FOUC prevention - Reduced white flashes
+ * ✅ Refined selectors - Better compatibility
+ * ✅ Safe styling approach - No interference with critical functions
+ *
+ * What's included:
+ * - Netflix-accurate color system
+ * - Inter + Bebas Neue typography
+ * - Foundation backgrounds and theming
+ * - Enhanced hover states and transitions
+ * - Form element styling
+ * - Responsive design
+ * - Video player protection
+ *
+ * Next: Phase 2 Navigation Enhancement
+ */

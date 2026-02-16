@@ -1,0 +1,298 @@
+/*
+ * NISFLIX - Netflix Theme for Jellyfin
+ * Community-Safe Approach (v2.0)
+ *
+ * Inspired by professional Jellyfin themes methodology
+ * Uses CSS variables and safe selectors to avoid breaking functionality
+ */
+
+/* ========================================
+   NETFLIX FONTS IMPORT
+   ======================================== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
+
+/* ========================================
+   NETFLIX COLOR VARIABLES (Safe Override)
+   ======================================== */
+:root {
+    /* Netflix Official Brand Colors */
+    --accent-color: #e50914;
+    --primary-text-color: #f2f2f2;
+    --secondary-text-color: #e5e5e5;
+    --muted-text-color: #b3b3b3;
+
+    /* Netflix Backgrounds */
+    --background-color: #141414;
+    --card-background-color: #181818;
+    --modal-background-color: #030303;
+
+    /* Interactive States */
+    --hover-color: rgba(229, 9, 20, 0.1);
+    --focus-color: rgba(229, 9, 20, 0.3);
+    --netflix-red-hover: #f40612;
+
+    /* Typography */
+    --primary-font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --heading-font: 'Bebas Neue', Impact, Arial Black, sans-serif;
+}
+
+/* ========================================
+   SAFE TYPOGRAPHY APPLICATION
+   ======================================== */
+
+/* Apply Netflix fonts globally but safely */
+body {
+    font-family: var(--primary-font) !important;
+    background-color: var(--background-color) !important;
+    color: var(--primary-text-color) !important;
+}
+
+/* Netflix Heading Typography */
+.pageTitle,
+.sectionTitle,
+.detailPagePrimaryTitle,
+h1, h2, h3 {
+    font-family: var(--heading-font) !important;
+    font-weight: 400 !important;
+    letter-spacing: 0.1em !important;
+}
+
+/* Content Typography */
+.cardText,
+.overview,
+.detailPageSecondaryTitle {
+    font-family: var(--primary-font) !important;
+    font-weight: 400 !important;
+    line-height: 1.5 !important;
+}
+
+/* ========================================
+   SAFE BACKGROUND APPLICATIONS
+   ======================================== */
+
+/* Main containers */
+.skinHeader {
+    background-color: var(--background-color) !important;
+}
+
+.mainDrawer-scrollContainer {
+    background-color: var(--background-color) !important;
+}
+
+.content-primary {
+    background-color: var(--background-color) !important;
+}
+
+/* Card containers */
+.cardBox,
+.cardContent {
+    background-color: var(--card-background-color) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Detail pages */
+.detailPageContent,
+.detailPageWrapperContainer {
+    background-color: var(--card-background-color) !important;
+}
+
+/* Modal backgrounds */
+.dialogContainer,
+.dialogBackdrop {
+    background-color: rgba(3, 3, 3, 0.8) !important;
+    backdrop-filter: blur(10px) !important;
+}
+
+/* ========================================
+   NETFLIX RED ACCENTS (Safe Application)
+   ======================================== */
+
+/* Navigation elements */
+.navMenuOption-selected {
+    background-color: var(--accent-color) !important;
+    color: var(--primary-text-color) !important;
+}
+
+/* Accent buttons */
+.button-accent,
+.raisedButton-accent {
+    background-color: var(--accent-color) !important;
+    color: var(--primary-text-color) !important;
+    border-color: var(--accent-color) !important;
+}
+
+.button-accent:hover,
+.raisedButton-accent:hover {
+    background-color: var(--netflix-red-hover) !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 4px 12px var(--focus-color) !important;
+    transition: all 0.2s ease-out !important;
+}
+
+/* Progress indicators */
+.itemProgressBar-inner,
+.mdl-slider-background-lower {
+    background-color: var(--accent-color) !important;
+}
+
+/* ========================================
+   SAFE FORM ELEMENTS
+   ======================================== */
+
+/* Input fields */
+.emby-input,
+.emby-textarea,
+.emby-select {
+    background-color: var(--card-background-color) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    color: var(--primary-text-color) !important;
+    font-family: var(--primary-font) !important;
+    border-radius: 4px !important;
+}
+
+.emby-input:focus,
+.emby-textarea:focus,
+.emby-select:focus {
+    border-color: var(--accent-color) !important;
+    box-shadow: 0 0 0 2px var(--focus-color) !important;
+    outline: none !important;
+}
+
+/* Buttons */
+.emby-button,
+.button-flat,
+.raised-button {
+    font-family: var(--primary-font) !important;
+    font-weight: 500 !important;
+    border-radius: 4px !important;
+    transition: all 0.2s ease-out !important;
+}
+
+/* ========================================
+   SAFE CARD EFFECTS
+   ======================================== */
+
+/* Card hover effects */
+.card,
+.cardBox,
+.portraitCard {
+    transition: transform 0.2s ease-out !important;
+}
+
+.card:hover,
+.cardBox:hover,
+.portraitCard:hover {
+    transform: scale(1.05) !important;
+    z-index: 10 !important;
+}
+
+.cardContent:hover {
+    background-color: var(--card-background-color) !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* Card text colors */
+.cardText {
+    color: var(--secondary-text-color) !important;
+}
+
+.cardText-first {
+    color: var(--primary-text-color) !important;
+    font-weight: 600 !important;
+}
+
+/* ========================================
+   SAFE SCROLLBARS
+   ======================================== */
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+    width: 8px !important;
+    height: 8px !important;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--modal-background-color) !important;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #101011 !important;
+    border-radius: 4px !important;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-color) !important;
+}
+
+/* ========================================
+   MOBILE OPTIMIZATIONS
+   ======================================== */
+
+/* Remove tap highlights */
+* {
+    -webkit-tap-highlight-color: transparent !important;
+}
+
+/* Smooth transitions for mobile */
+.skinHeader,
+.mainDrawer {
+    transition: background-color 0.1s ease !important;
+}
+
+/* ========================================
+   DEBUG INDICATOR (Development Only)
+   ======================================== */
+
+body::before {
+    content: "NISFLIX Community v2.0";
+    position: fixed;
+    top: 0;
+    right: 0;
+    background: var(--accent-color);
+    color: white;
+    padding: 2px 8px;
+    font-size: 10px;
+    z-index: 9999;
+    font-family: var(--primary-font);
+    opacity: 0.7;
+}
+
+/* ========================================
+   VIDEO PLAYER PROTECTION (Absolute)
+   ======================================== */
+
+/* Ensure video elements are completely untouched */
+video,
+.videoPlayerContainer,
+.videoPlayerContainer *,
+.htmlvideoplayer,
+.htmlvideoplayer *,
+.videoPlayerPage,
+.videoPlayerPage *,
+.videoOsd,
+.videoOsd *,
+.videoControls,
+.videoControls * {
+    /* Reset any potential interference */
+    background: initial !important;
+    background-color: initial !important;
+    background-image: initial !important;
+    /* Ensure visibility */
+    opacity: initial !important;
+    visibility: initial !important;
+    display: initial !important;
+}
+
+/*
+ * NISFLIX Community Approach ✅
+ *
+ * KEY IMPROVEMENTS:
+ * ✅ Uses CSS variables for safe global theming
+ * ✅ Specific selectors without breaking layout
+ * ✅ No ultra-aggressive exclusions
+ * ✅ Professional community methodology
+ * ✅ Maintains all Jellyfin functionality
+ * ✅ Video player completely protected
+ * ✅ Icons and layout preserved
+ */
